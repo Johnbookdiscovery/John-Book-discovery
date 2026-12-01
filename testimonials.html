@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Author Testimonials & Reviews | John A. Feranmi — Book Discovery Strategist</title>
+  <meta name="description" content="Read real reviews and feedback from independent and traditionally published authors who transformed their Amazon KDP visibility with John A. Feranmi.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23161718' rx='6'/><text x='16' y='21' font-family='serif' font-size='15' font-weight='bold' fill='%239E7D47' text-anchor='middle'>J</text></svg>">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES (Francesca Finch Palette & Identity)
+       ========================================================================== */
+    :root {
+      --bg-primary: #FAF8F5;       /* Warm ivory / paper background */
+      --bg-card: #FFFFFF;          /* Pure white card surfaces */
+      --bg-sand: #F2EFE9;          /* Subtle sand section background */
+      --bg-dark: #161718;          /* Deep ink black */
+      --text-dark: #161718;        /* Editorial heading color */
+      --text-body: #1C1D1F;        /* High-contrast charcoal body text */
+      --text-muted: #5E6165;       /* Refined secondary grey */
+      --accent-gold: #9E7D47;      /* Antique bronze-gold accent */
+      --accent-gold-soft: rgba(158, 125, 71, 0.12); /* Subtle gold tint */
+      --accent-gold-hover: #886937;
+      --border-hairline: #E8E2D8;  /* Crisp editorial border */
+      --border-card: #E4DED4;      /* Card border line */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --shadow-sm: 0 4px 20px rgba(22, 23, 24, 0.04);
+      --shadow-md: 0 12px 36px rgba(22, 23, 24, 0.08);
+      --shadow-lg: 0 20px 50px rgba(22, 23, 24, 0.12);
+      --transition-base: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       GLOBAL RESETS & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-base), border-color var(--transition-base);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .container-narrow {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Typography Utilities */
+    .font-serif {
+      font-family: var(--font-serif);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(158, 125, 71, 0.25);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 720px;
+    }
+
+    /* ==========================================================================
+       ANIMATIONS (Scroll Reveal, Entry & Transitions)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger Delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       SITE HEADER & NAVIGATION (Synchronized with stages 1-4)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1.2rem 0;
+      transition: padding var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+    }
+
+    .site-header.scrolled {
+      padding: 0.9rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 38px;
+      width: auto;
+    }
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-item a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-body);
+      position: relative;
+      padding-bottom: 0.25rem;
+      transition: color var(--transition-base);
+    }
+
+    .nav-item a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--accent-gold);
+      transition: width var(--transition-base);
+    }
+
+    .nav-item a:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-item a:hover::after,
+    .nav-item.active a::after {
+      width: 100%;
+    }
+
+    .nav-item.active a {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--text-dark);
+      color: #FFFFFF !important;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+      border-radius: 4px;
+      border: 1px solid var(--text-dark);
+      transition: all var(--transition-base);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .mobile-cta-item {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: var(--text-dark);
+    }
+
+    /* ==========================================================================
+       BUTTONS & MICRO-COMPONENTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 2rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition-base);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary {
+      background: var(--text-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--text-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(158, 125, 71, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-dark);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      border-color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-gold);
+    }
+
+    .btn-gold:hover {
+      background: var(--accent-gold-hover);
+      border-color: var(--accent-gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(158, 125, 71, 0.3);
+    }
+
+    /* ==========================================================================
+       PAGE HERO
+       ========================================================================== */
+    .page-hero {
+      padding: 5.5rem 0 4rem;
+      background: linear-gradient(180deg, var(--bg-primary) 0%, #F5F1EB 100%);
+      border-bottom: 1px solid var(--border-hairline);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '"';
+      position: absolute;
+      right: 5%;
+      top: -15%;
+      font-family: var(--font-serif);
+      font-size: 32rem;
+      line-height: 1;
+      color: rgba(158, 125, 71, 0.04);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       STATS & PROOF BAR
+       ========================================================================== */
+    .stats-bar {
+      padding: 2.75rem 0;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 1rem 1.5rem;
+      border-right: 1px solid var(--border-hairline);
+      transition: transform var(--transition-base);
+    }
+
+    .stat-card:last-child {
+      border-right: none;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 2.75rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE FILTER BAR
+       ========================================================================== */
+    .filter-section {
+      padding: 2.5rem 0 1.5rem;
+      background: var(--bg-primary);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      padding: 0.6rem 1.35rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-dark);
+      border-color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: var(--text-dark);
+      color: #FFFFFF;
+      border-color: var(--text-dark);
+      box-shadow: 0 4px 15px rgba(22, 23, 24, 0.15);
+    }
+
+    .filter-count {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(158, 125, 71, 0.15);
+      color: var(--accent-gold);
+    }
+
+    .filter-btn.active .filter-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       TESTIMONIALS SECTION & CARDS
+       ========================================================================== */
+    .testimonials-section {
+      padding: 2.5rem 0 6rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.25rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 3rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent-gold);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(158, 125, 71, 0.4);
+    }
+
+    .testimonial-card:hover::before {
+      opacity: 1;
+    }
+
+    .testimonial-card.hidden {
+      display: none;
+    }
+
+    .quote-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      margin-bottom: 2rem;
+      transition: transform var(--transition-base);
+    }
+
+    .testimonial-card:hover .quote-badge {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .quote-badge svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .card-genre-tag {
+      position: absolute;
+      top: 2.5rem;
+      right: 2.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(158, 125, 71, 0.2);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2vw, 1.7rem);
+      line-height: 1.45;
+      font-style: italic;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .testimonial-context {
+      background: var(--bg-primary);
+      border-left: 2px solid var(--accent-gold);
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .context-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .context-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .testimonial-author-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-hairline);
+      margin-top: auto;
+    }
+
+    .author-avatar-initials {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--text-dark);
+      color: #FAF8F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 2px solid var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .author-info h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .verified-icon {
+      width: 15px;
+      height: 15px;
+      fill: var(--accent-gold);
+      display: inline-block;
+    }
+
+    .author-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SPOTLIGHT FEATURE (Deconstructing Real Impact)
+       ========================================================================== */
+    .spotlight-section {
+      padding: 6rem 0;
+      background: var(--bg-sand);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .spotlight-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 4rem 3.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--accent-gold);
+    }
+
+    .spotlight-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .spotlight-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+      line-height: 1.35;
+      color: var(--text-dark);
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .spotlight-details {
+      background: var(--bg-primary);
+      padding: 2.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .spotlight-details h4 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .spotlight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .spotlight-list li {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .spotlight-list li svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent-gold);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       WHY AUTHORS TRUST JOHN (4 PILLARS)
+       ========================================================================== */
+    .pillars-section {
+      padding: 6rem 0;
+      background: var(--bg-primary);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .pillar-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 2.25rem 1.85rem;
+      transition: all var(--transition-base);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      transition: transform var(--transition-base);
+    }
+
+    .pillar-card:hover .pillar-icon-box {
+      transform: scale(1.1);
+    }
+
+    .pillar-icon-box svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .pillar-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       INTEGRITY & PRIVACY STATEMENT CALLOUT
+       ========================================================================== */
+    .integrity-section {
+      padding: 4.5rem 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .integrity-box {
+      max-width: 860px;
+      margin: 0 auto;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-primary);
+      border-radius: 8px;
+      padding: 2.75rem 3rem;
+      text-align: center;
+    }
+
+    .integrity-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .integrity-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .integrity-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-bottom: 0.85rem;
+    }
+
+    .integrity-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       DARK CTA BANNER
+       ========================================================================== */
+    .dark-cta-section {
+      padding: 6.5rem 0;
+      background-color: var(--bg-dark);
+      color: #FAF8F5;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dark-cta-section::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(158, 125, 71, 0.12) 0%, rgba(22, 23, 24, 0) 70%);
+      pointer-events: none;
+    }
+
+    .dark-cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .dark-cta-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 1.35rem;
+    }
+
+    .dark-cta-subtitle {
+      font-size: 1.12rem;
+      color: #B3B7BD;
+      line-height: 1.75;
+      margin-bottom: 2.75rem;
+    }
+
+    .dark-cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .dark-cta-actions .btn-secondary {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .dark-cta-actions .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: #111213;
+      color: #8C9096;
+      padding: 5rem 0 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 3.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      line-height: 1.7;
+      max-width: 320px;
+      color: #A0A4AB;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      transition: all var(--transition-base);
+    }
+
+    .social-btn:hover {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #FFFFFF;
+      margin-bottom: 1.35rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .footer-links a {
+      color: #A0A4AB;
+      transition: color var(--transition-base);
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+      padding-left: 3px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      color: #A0A4AB;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .footer-contact-item a {
+      color: #A0A4AB;
+      word-break: break-all;
+    }
+
+    .footer-contact-item a:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-bottom {
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-card:nth-child(2) {
+        border-right: none;
+      }
+      .stat-card {
+        padding: 1.5rem 1rem;
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .spotlight-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #FAF8F5;
+        flex-direction: column;
+        padding: 2rem;
+        border-bottom: 1px solid var(--border-hairline);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        gap: 1.25rem;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .mobile-cta-item {
+        display: block;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 1.25rem 0;
+      }
+      .stat-card:last-child {
+        border-bottom: none;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .spotlight-card {
+        padding: 2.5rem 1.5rem;
+      }
+      .testimonial-card {
+        padding: 2.25rem 1.5rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       SITE HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="John Book Connect Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('headerLogoText').style.display='block';">
+        <span class="logo-text" id="headerLogoText">John Book Connect</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="about.html">About</a></li>
+          <li class="nav-item"><a href="services.html">Services</a></li>
+          <li class="nav-item"><a href="results.html">Results</a></li>
+          <li class="nav-item active"><a href="testimonials.html">Testimonials</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+          <li class="mobile-cta-item"><a href="submit-book.html" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%; text-align: center;">Submit Book</a></li>
+        </ul>
+      </nav>
+
+      <a href="submit-book.html" class="nav-cta">Submit Book</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       PAGE HERO
+       ========================================================================== -->
+  <section class="page-hero">
+    <div class="container hero-content">
+      <div class="eyebrow-pill reveal">
+        <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent-gold); animation: pulseSoft 2s infinite;"></span>
+        Author Experiences & Reviews
+      </div>
+      <h1 class="section-title reveal delay-1">In Their Own Words.</h1>
+      <p class="section-subtitle reveal delay-2">
+        Independent and traditionally published authors on navigating the Amazon marketplace, dismantling algorithmic confusion, and building repeatable reader discovery.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STATS & PROOF COUNTER BAR
+       ========================================================================== -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal delay-1">
+          <div class="stat-number"><span class="counter" data-target="100">0</span>%</div>
+          <div class="stat-label">Strategy Driven</div>
+          <p class="stat-desc">Zero reliance on gimmicks, false ranking claims, or shortcuts.</p>
+        </div>
+        <div class="stat-card reveal delay-2">
+          <div class="stat-number"><span class="counter" data-target="4">0</span></div>
+          <div class="stat-label">Discovery Pillars</div>
+          <p class="stat-desc">Keywords, Categories, Backend Metadata, and Deep Audits.</p>
+        </div>
+        <div class="stat-card reveal delay-3">
+          <div class="stat-number"><span class="counter" data-target="7">0</span></div>
+          <div class="stat-label">Slot Precision</div>
+          <p class="stat-desc">Amazon backend search term architecture engineered for intent.</p>
+        </div>
+        <div class="stat-card reveal delay-4">
+          <div class="stat-number"><span class="counter" data-target="0">0</span></div>
+          <div class="stat-label">Empty Fluff</div>
+          <p class="stat-desc">Concrete, transparent deliverables tailored strictly to your genre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERACTIVE FILTER BAR
+       ========================================================================== -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">
+          All Testimonials <span class="filter-count">4</span>
+        </button>
+        <button class="filter-btn" data-filter="childrens">
+          Children's Fiction <span class="filter-count">1</span>
+        </button>
+        <button class="filter-btn" data-filter="scifi">
+          Science Fiction <span class="filter-count">1</span>
+        </button>
+        <button class="filter-btn" data-filter="romance">
+          Romance <span class="filter-count">1</span>
+        </button>
+        <button class="filter-btn" data-filter="memoir">
+          Memoir & Non-Fiction <span class="filter-count">1</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       TESTIMONIALS GRID (4 Verified Client Quotes)
+       ========================================================================== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="testimonials-grid" id="testimonialsGrid">
+
+        <!-- Testimonial 1: Author K.C. (Children's Fiction) -->
+        <article class="testimonial-card reveal" data-category="childrens">
+          <span class="card-genre-tag">Children's Fiction</span>
+          <div>
+            <div class="quote-badge">
+              <svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "My launch finally had a plan. ARCs, categories, ads, timing. Everything worked together instead of feeling completely chaotic."
+            </blockquote>
+            <div class="testimonial-context">
+              <div class="context-label">Key Work Completed</div>
+              <p class="context-desc">Comprehensive launch sequence architecture, juvenile fiction category selection, age-targeted backend search strings, and Amazon Sponsored Product campaign timing.</p>
+            </div>
+          </div>
+          <div class="testimonial-author-meta">
+            <div class="author-avatar-initials">KC</div>
+            <div class="author-info">
+              <h4>Author K.C. 
+                <svg class="verified-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </h4>
+              <p>Children's Fiction Author &bull; Verified Client</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 2: Author James (Science Fiction) -->
+        <article class="testimonial-card reveal delay-1" data-category="scifi">
+          <span class="card-genre-tag">Science Fiction</span>
+          <div>
+            <div class="quote-badge">
+              <svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "I finally understand why my book was invisible. The audit alone was worth it. Clear, direct, and no fluff."
+            </blockquote>
+            <div class="testimonial-context">
+              <div class="context-label">Key Work Completed</div>
+              <p class="context-desc">Full KDP listing audit, identifying algorithmic misalignment across subgenres, subgenre keyword intent overhaul, and Amazon browse path realignment.</p>
+            </div>
+          </div>
+          <div class="testimonial-author-meta">
+            <div class="author-avatar-initials">J</div>
+            <div class="author-info">
+              <h4>Author James 
+                <svg class="verified-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </h4>
+              <p>Science Fiction Author &bull; Verified Client</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 3: Author S. Marion (Romance) -->
+        <article class="testimonial-card reveal delay-2" data-category="romance">
+          <span class="card-genre-tag">Romance</span>
+          <div>
+            <div class="quote-badge">
+              <svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "Working with John completely changed how I think about my book presence on Amazon. Categories, keywords, backend metadata. Things I had no idea existed."
+            </blockquote>
+            <div class="testimonial-context">
+              <div class="context-label">Key Work Completed</div>
+              <p class="context-desc">Deep niche category research, subgenre trope keyword mapping, backend character count optimization, and Kindle store browse path restructuring.</p>
+            </div>
+          </div>
+          <div class="testimonial-author-meta">
+            <div class="author-avatar-initials">SM</div>
+            <div class="author-info">
+              <h4>Author S. Marion 
+                <svg class="verified-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </h4>
+              <p>Romance Author &bull; Verified Client</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 4: Author A.M. (Memoir) -->
+        <article class="testimonial-card reveal delay-3" data-category="memoir">
+          <span class="card-genre-tag">Memoir & Non-Fiction</span>
+          <div>
+            <div class="quote-badge">
+              <svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "John is the real deal. He restructured my categories, rebuilt my keywords, and set up ads that actually converted. Strategy, not miracles."
+            </blockquote>
+            <div class="testimonial-context">
+              <div class="context-label">Key Work Completed</div>
+              <p class="context-desc">Non-fiction category alignment, high-intent thematic search string construction, and conversion-focused Amazon Sponsored Products campaign structuring.</p>
+            </div>
+          </div>
+          <div class="testimonial-author-meta">
+            <div class="author-avatar-initials">AM</div>
+            <div class="author-info">
+              <h4>Author A.M. 
+                <svg class="verified-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </h4>
+              <p>Memoir & Biography Author &bull; Verified Client</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SPOTLIGHT FEATURE (Deconstructing Real Impact)
+       ========================================================================== -->
+  <section class="spotlight-section">
+    <div class="container">
+      <div class="spotlight-card reveal">
+        <div class="spotlight-inner">
+          <div>
+            <div class="eyebrow">Featured Client Perspective</div>
+            <blockquote class="spotlight-quote">
+              "Strategy, not miracles. Clear, direct, and no fluff."
+            </blockquote>
+            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.8;">
+              When authors work with John, they don't receive generic PDF checklists or empty vanity metrics. Every recommendation is built from granular analysis of the Amazon A9/Cosmo search ecosystem, competitive category landscapes, and real reader buying behavior.
+            </p>
+          </div>
+          <div class="spotlight-details">
+            <h4>What Defines the Experience:</h4>
+            <ul class="spotlight-list">
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span><strong>Zero Ambiguity:</strong> Exact step-by-step instructions for every metadata field.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span><strong>No Fluff or Gimmicks:</strong> Rooted strictly in algorithmic search intent.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span><strong>Genre-Specific Execution:</strong> Custom-engineered for your subgenre tropes.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span><strong>Complete Confidentiality:</strong> Your intellectual property is protected.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WHAT AUTHORS VALUE MOST (4 PILLARS)
+       ========================================================================== -->
+  <section class="pillars-section">
+    <div class="container">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+        <span class="eyebrow reveal">The Standard of Collaboration</span>
+        <h2 class="section-title reveal delay-1">Why Authors Choose John.</h2>
+        <p class="section-subtitle reveal delay-2" style="margin: 0 auto;">
+          Recurring themes reflected across author feedback, consultations, and post-launch reviews.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card reveal delay-1">
+          <div class="pillar-icon-box">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
+          </div>
+          <h3 class="pillar-title">Technical Precision</h3>
+          <p class="pillar-desc">No guessing. Backend keywords and category paths are selected based on validated reader search volume and organic indexing viability.</p>
+        </div>
+
+        <div class="pillar-card reveal delay-2">
+          <div class="pillar-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <h3 class="pillar-title">Clarity Over Jargon</h3>
+          <p class="pillar-desc">Complex Amazon mechanics, A9 algorithm changes, and ARC timelines are distilled into plain, actionable language that authors can immediately execute.</p>
+        </div>
+
+        <div class="pillar-card reveal delay-3">
+          <div class="pillar-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3 class="pillar-title">Honest Assessments</h3>
+          <p class="pillar-desc">If a cover or title is dampening click-through rates, you will receive constructive, unfiltered feedback. Honest diagnosis precedes discovery.</p>
+        </div>
+
+        <div class="pillar-card reveal delay-4">
+          <div class="pillar-icon-box">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <h3 class="pillar-title">Structured Frameworks</h3>
+          <p class="pillar-desc">Launches and backlist revivals transition from feeling chaotic into organized, predictable roadmaps with disciplined timing and clear milestones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTEGRITY & PRIVACY STATEMENT CALLOUT
+       ========================================================================== -->
+  <section class="integrity-section">
+    <div class="container">
+      <div class="integrity-box reveal">
+        <div class="integrity-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h3 class="integrity-title">Editorial Integrity & Author Privacy</h3>
+        <p class="integrity-text">
+          All testimonials displayed on this website represent verbatim feedback from verified author clients. In accordance with standard non-disclosure agreements and author privacy requests, certain client identities are abbreviated by initials. John Book Connect does not fabricate reviews, purchase endorsements, or guarantee specific sales figures.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       DARK CTA BANNER
+       ========================================================================== -->
+  <section class="dark-cta-section">
+    <div class="container dark-cta-inner">
+      <span class="eyebrow" style="color: var(--accent-gold);">Ready to Transform Your Book's Reach?</span>
+      <h2 class="dark-cta-title reveal">Bring Clarity to Your Book Discovery.</h2>
+      <p class="dark-cta-subtitle reveal delay-1">
+        Whether you are planning an upcoming launch or seeking to revitalize a dormant backlist title, let us build a metadata and category strategy that connects your book with readers.
+      </p>
+      <div class="dark-cta-actions reveal delay-2">
+        <a href="submit-book.html" class="btn btn-gold">Submit Your Book for Audit</a>
+        <a href="services.html" class="btn btn-secondary">Explore Discovery Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SITE FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <h3>John Book Connect</h3>
+          <p>Book Discovery Strategist helping independent and published authors optimize Amazon KDP metadata, category architecture, and reader visibility.</p>
+          <div class="footer-socials">
+            <a href="https://www.tiktok.com/@johnbookconnect" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 2.89 3.5 2.77 1.81-.02 3.25-1.5 3.32-3.31.05-3.89.02-7.78.03-11.67-.01-2.02-.01-4.04-.01-6.06z"/></svg>
+            </a>
+            <a href="https://x.com/JohnBookConnect" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About John</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="results.html">Case Studies & Results</a></li>
+            <li><a href="testimonials.html">Author Testimonials</a></li>
+          </ul>
+        </div>
+
+        <!-- Core Services -->
+        <div class="footer-col">
+          <h4>Core Expertise</h4>
+          <ul class="footer-links">
+            <li><a href="services.html#keywords">Keyword Architecture</a></li>
+            <li><a href="services.html#categories">Category Placement</a></li>
+            <li><a href="services.html#metadata">Backend Metadata</a></li>
+            <li><a href="services.html#audit">Listing Audits</a></li>
+            <li><a href="submit-book.html">Submit Your Book</a></li>
+          </ul>
+        </div>
+
+        <!-- Inquiries Column -->
+        <div class="footer-col">
+          <h4>Inquiries</h4>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:0.2rem; color:var(--accent-gold);"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <div>
+              <span style="display:block; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#FFFFFF;">Direct Inquiries</span>
+              <a href="mailto:hello.johnbookdiscovery@gmail.com">hello.johnbookdiscovery@gmail.com</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:0.2rem; color:var(--accent-gold);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <div>
+              <span style="display:block; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#FFFFFF;">Response Window</span>
+              <span>24 &ndash; 48 Business Hours</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 John A. Feranmi. All rights reserved.</div>
+        <div style="color: #6C7077;">Independent Book Discovery Strategist &bull; Amazon KDP Metadata Specialist</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       PAGE JAVASCRIPT (Animations, Counters, Filter Tabs, Nav)
+       ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Menu Toggle (Matches index/about/services/results exactly)
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+        });
+
+        // Close when a link inside is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+          });
+        });
+      }
+
+      // 2. Sticky Header Class on Scroll
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // 3. Scroll Reveal Animation using IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // 4. Number Counters Animation
+      const counters = document.querySelectorAll('.counter');
+      let countersStarted = false;
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !countersStarted) {
+            countersStarted = true;
+            counters.forEach(counter => {
+              const target = +counter.getAttribute('data-target');
+              if (target === 0) {
+                counter.innerText = '0';
+                return;
+              }
+              const duration = 1600;
+              const stepTime = 20;
+              const steps = duration / stepTime;
+              const increment = target / steps;
+              let current = 0;
+
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  counter.innerText = target;
+                  clearInterval(timer);
+                } else {
+                  counter.innerText = Math.ceil(current);
+                }
+              }, stepTime);
+            });
+          }
+        });
+      }, { threshold: 0.5 });
+
+      if (counters.length > 0) {
+        counterObserver.observe(counters[0].closest('.stats-bar') || counters[0]);
+      }
+
+      // 5. Testimonial Genre Filter Logic with Animated Transitions
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.testimonial-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filterValue = btn.getAttribute('data-filter');
+
+          cards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+
+            if (filterValue === 'all' || cardCategory === filterValue) {
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.96)';
+              card.classList.remove('hidden');
+              setTimeout(() => {
+                card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+              }, 50);
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.96)';
+              setTimeout(() => {
+                card.classList.add('hidden');
+              }, 300);
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

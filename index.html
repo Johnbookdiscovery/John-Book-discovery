@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John A. Feranmi | Book Discovery Strategist | John Book Connect</title>
+  <meta name="description" content="I help authors get their books discovered on Amazon through strategic metadata, keywords, categories, and discoverability strategy. Over 10 years of experience across every genre.">
+  
+  <!-- FAVICON: Embedded SVG Favicon + support for external favicon.png -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161718'/%3E%3Cpath d='M11 8h10v3h-7v10c0 1.66-1.34 3-3 3s-3-1.34-3-3V19h3v2c0 .55.45 1 1 1s1-.45 1-1V8z' fill='%239E7D47'/%3E%3Ccircle cx='21' cy='18' r='2.5' fill='%239E7D47'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Google Fonts: Editorial Serif & Refined Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME SYSTEM (Francesca Finch Palette Reference)
+       ========================================================================== */
+    :root {
+      /* Background Palette */
+      --color-bg-body: #FAF8F5;       /* Warm editorial paper / warm ivory */
+      --color-bg-surface: #FFFFFF;    /* Crisp white for cards */
+      --color-bg-subtle: #F2EFE9;     /* Soft sand tint for alternate sections */
+      --color-bg-dark: #161718;       /* Deep rich ink black */
+      --color-bg-dark-surface: #202224;
+
+      /* Typography & Text */
+      --color-text-main: #1C1D1F;     /* Deep charcoal text */
+      --color-text-muted: #5E6165;    /* Editorial neutral grey */
+      --color-text-light: #FAF8F5;    /* Light text for dark sections */
+      --color-text-light-muted: #A3A7AC;
+
+      /* Accents & Brand Elements */
+      --color-primary: #1C1D1F;       /* Authoritative ink black */
+      --color-primary-hover: #33363A;
+      --color-accent-gold: #9E7D47;   /* Muted antique bronze-gold */
+      --color-accent-gold-soft: rgba(158, 125, 71, 0.12);
+      
+      /* Borders & Dividers */
+      --color-border: #E8E2D8;        /* Subtle hairline neutral border */
+      --color-border-dark: #2B2D31;
+
+      /* Typography Families */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Layout & Spacing */
+      --container-max: 1200px;
+      --container-narrow: 840px;
+      --transition-base: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 3px;
+      --radius-md: 6px;
+      --radius-lg: 12px;
+    }
+
+    /* Reset & Base Elements */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--color-bg-body);
+      color: var(--color-text-main);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition-base);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Container Utility */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    .container-narrow {
+      max-width: var(--container-narrow);
+    }
+
+    /* Typography Classes */
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--color-text-main);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    }
+
+    p.lead {
+      font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+      line-height: 1.7;
+      color: var(--color-text-muted);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      color: var(--color-accent-gold);
+      margin-bottom: 0.85rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.95rem 1.85rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition-base);
+      cursor: pointer;
+      text-align: center;
+      border: 1px solid transparent;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--color-text-main);
+      border-color: var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-text-main);
+      background-color: rgba(28, 29, 31, 0.03);
+    }
+
+    .btn-white {
+      background-color: #FFFFFF;
+      color: var(--color-text-main);
+      border-color: #FFFFFF;
+    }
+
+    .btn-white:hover {
+      background-color: var(--color-bg-subtle);
+      border-color: var(--color-bg-subtle);
+      transform: translateY(-2px);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 2px;
+    }
+
+    .text-link:hover {
+      border-color: var(--color-text-main);
+      gap: 0.7rem;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background-color: var(--color-bg-subtle);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.55rem 0;
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--color-text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .top-bar strong {
+      color: var(--color-text-main);
+      font-weight: 600;
+    }
+
+    /* Navigation Header */
+    .site-header {
+      background-color: var(--color-bg-body);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1.15rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Brand Logo / logo.png Handler */
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .site-logo-image {
+      max-height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: var(--color-text-main);
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Navigation Links */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.85rem;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-text-main);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--color-accent-gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Mobile Menu Toggle Button */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      cursor: pointer;
+      color: var(--color-text-main);
+    }
+
+    .mobile-toggle svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-bg-body);
+      z-index: 2000;
+      padding: 2rem;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.is-open {
+      display: flex;
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .mobile-nav-list a {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--color-text-main);
+    }
+
+    .mobile-nav-list a.active {
+      color: var(--color-accent-gold);
+    }
+
+    /* Sections Shared Spacing */
+    .section-padding {
+      padding: 5.5rem 0;
+    }
+
+    .section-padding-sm {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header.text-center {
+      text-align: center;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 5rem 0 4.5rem;
+      border-bottom: 1px solid var(--color-border);
+      background: radial-gradient(circle at 80% 20%, rgba(242, 239, 233, 0.7) 0%, rgba(250, 248, 245, 0) 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-headline {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text {
+      margin-bottom: 2.25rem;
+      max-width: 580px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .trust-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-accent-gold);
+      flex-shrink: 0;
+    }
+
+    /* Hero Visual Card */
+    .hero-visual-card {
+      background-color: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 2.25rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+
+    .visual-quote-tag {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--color-text-main);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .visual-meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .visual-meta-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .visual-meta-label {
+      color: var(--color-text-muted);
+    }
+
+    .visual-meta-val {
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+
+    /* Brief About Section */
+    .about-preview {
+      background-color: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       JOHN.PNG IMAGE CONTAINER & PLACEHOLDER UI
+       ========================================================================== */
+    .photo-placeholder-frame {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background-color: #EFECE6;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .author-real-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .photo-fallback-ui {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .photo-fallback-ui svg {
+      width: 52px;
+      height: 52px;
+      color: var(--color-accent-gold);
+      margin-bottom: 1.25rem;
+      stroke-width: 1.2;
+    }
+
+    .photo-placeholder-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .photo-placeholder-hint {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      max-width: 250px;
+      line-height: 1.45;
+    }
+
+    .about-quote {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+      color: var(--color-text-main);
+      position: relative;
+    }
+
+    .about-content p {
+      margin-bottom: 1.25rem;
+      color: var(--color-text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Core Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-card {
+      background-color: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-base);
+    }
+
+    .service-card:hover {
+      border-color: var(--color-accent-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+    }
+
+    .service-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-accent-gold);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .service-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.85rem;
+      line-height: 1.25;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Additional Services Section */
+    .additional-services {
+      background-color: var(--color-bg-subtle);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .pills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .service-pill-item {
+      background-color: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: var(--transition-base);
+    }
+
+    .service-pill-item:hover {
+      border-color: var(--color-text-main);
+    }
+
+    .pill-icon {
+      color: var(--color-accent-gold);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .pill-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .pill-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--color-text-main);
+    }
+
+    .pill-desc {
+      font-size: 0.84rem;
+      color: var(--color-text-muted);
+      line-height: 1.45;
+    }
+
+    /* 4-Step Process Section */
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .step-marker {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--color-accent-gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       RESULTS SECTION (FOLLOWING EXACT FRANCESCA FINCH CASE STUDY ARCHITECTURE)
+       ========================================================================== */
+    .results-preview-section {
+      background-color: var(--color-bg-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .case-card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .finch-case-study {
+      background-color: var(--color-bg-body);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      transition: var(--transition-base);
+    }
+
+    .finch-case-study:hover {
+      border-color: var(--color-accent-gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .case-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .case-genre-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--color-accent-gold);
+      background-color: var(--color-accent-gold-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .case-headline {
+      font-size: 1.7rem;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+
+    .case-pillars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .case-pillar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .case-pillar-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .case-pillar-desc {
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       AMAZON KDP SCREENSHOT CONTAINER & PLACEHOLDER UI
+       ========================================================================== */
+    .case-proof-frame {
+      background-color: #FAF8F5;
+      border: 1px dashed #D9D2C7;
+      border-radius: var(--radius-sm);
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screenshot-real-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .proof-fallback-ui {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .proof-fallback-ui svg {
+      width: 44px;
+      height: 44px;
+      color: #9E7D47;
+      margin-bottom: 1rem;
+      stroke-width: 1.3;
+    }
+
+    .case-proof-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .case-proof-desc {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      max-width: 240px;
+      line-height: 1.45;
+    }
+
+    /* Testimonials Section */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 2.5rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-base);
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--color-accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.45;
+      font-style: italic;
+      color: var(--color-text-main);
+      margin-bottom: 1.75rem;
+    }
+
+    .author-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.25rem;
+    }
+
+    .author-initials {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-accent-gold);
+      flex-shrink: 0;
+    }
+
+    .author-details-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+
+    .author-details-genre {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      text-transform: capitalize;
+    }
+
+    /* Primary Conversion Banner */
+    .cta-banner-section {
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-light);
+      padding: 6.5rem 0;
+      position: relative;
+    }
+
+    .cta-banner-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-banner-wrap h2 {
+      color: var(--color-text-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-banner-wrap p {
+      font-size: 1.12rem;
+      color: var(--color-text-light-muted);
+      line-height: 1.7;
+      margin-bottom: 2.25rem;
+    }
+
+    .cta-guarantee-note {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: #8E9298;
+      letter-spacing: 0.02em;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-bg-body);
+      border-top: 1px solid var(--color-border);
+      padding: 4.5rem 0 2.5rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 3.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-col-brand .brand-name {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-desc {
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-top: 0.75rem;
+      max-width: 320px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--color-text-main);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-links a {
+      color: var(--color-text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-text-main);
+    }
+
+    .footer-social-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .social-link-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .social-link-item:hover {
+      color: var(--color-text-main);
+    }
+
+    .social-link-item svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--color-border);
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .footer-disclaimer {
+      font-size: 0.78rem;
+      color: #8C8F94;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .about-grid,
+      .finch-case-study {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-timeline {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .section-padding {
+        padding: 4rem 0;
+      }
+
+      .process-timeline {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Informational Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <strong>Book Discovery Consulting</strong> &bull; Helping Indie and Traditional Authors Win on Amazon Across All Genres
+    </div>
+  </div>
+
+  <!-- Primary Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      
+      <!-- LOGO: Points to logo.png with automatic typographic fallback -->
+      <a href="index.html" class="brand-logo-wrap" aria-label="John Book Connect Homepage">
+        <img src="logo.png" alt="John Book Connect Logo" class="site-logo-image" onerror="this.style.display='none'; document.getElementById('headerLogoText').style.display='flex';">
+        <div class="brand-logo-text" id="headerLogoText">
+          <span class="brand-name">John Book Connect</span>
+          <span class="brand-tagline">John A. Feranmi &bull; Book Discovery Strategist</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="nav-actions">
+        <a href="submit-book.html" class="btn btn-primary">Submit a Book for Review</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Mobile Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <div class="brand-name">John Book Connect</div>
+      <button type="button" class="mobile-toggle" id="mobileCloseBtn" aria-label="Close Mobile Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="submit-book.html">Submit a Book for Review</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div style="margin-top: 2rem;">
+      <a href="submit-book.html" class="btn btn-primary" style="width: 100%;">Submit a Book for Review</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <div class="hero-content">
+            <span class="eyebrow">Strategic Amazon Discoverability</span>
+            <h1 class="hero-headline">Beyond Publishing. Into Discoverability.</h1>
+            <p class="lead hero-text">
+              I help authors make their books easier to find by improving their Amazon metadata, keywords, categories, book descriptions, and overall marketing strategy. Over a decade of unglamorous, high-leverage technical optimization across every genre.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="submit-book.html" class="btn btn-primary">Submit a Book for Review</a>
+              <a href="services.html" class="btn btn-secondary">Explore Core Services</a>
+            </div>
+
+            <div class="trust-strip">
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>10+ Years Hands-On Experience</span>
+              </div>
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>All Genres: Fiction, Non-Fiction &amp; YA</span>
+              </div>
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Free Initial Review &bull; 2-Day Turnaround</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Philosophy Card -->
+          <div class="hero-visual">
+            <div class="hero-visual-card">
+              <span class="eyebrow" style="margin-bottom: 0.5rem;">The Core Philosophy</span>
+              <p class="visual-quote-tag">
+                &ldquo;Most indie authors do not have a book problem. They have a visibility problem. And visibility problems have technical, solvable answers.&rdquo;
+              </p>
+              <ul class="visual-meta-list">
+                <li class="visual-meta-item">
+                  <span class="visual-meta-label">Focus Area</span>
+                  <span class="visual-meta-val">Amazon A10 &amp; Browse Paths</span>
+                </li>
+                <li class="visual-meta-item">
+                  <span class="visual-meta-label">Method</span>
+                  <span class="visual-meta-val">Data-Backed Search Intent</span>
+                </li>
+                <li class="visual-meta-item">
+                  <span class="visual-meta-label">Review Cost</span>
+                  <span class="visual-meta-val" style="color: var(--color-accent-gold);">Free Initial Assessment</span>
+                </li>
+                <li class="visual-meta-item">
+                  <span class="visual-meta-label">Accepted Formats</span>
+                  <span class="visual-meta-val">Kindle, Paperback, Hardcover, Audio</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIEF ABOUT / POSITIONING SECTION -->
+    <section class="section-padding about-preview">
+      <div class="container">
+        <div class="about-grid">
+          
+          <!-- ==========================================================================
+               PLACEHOLDER 1: ADD YOUR PORTRAIT PICTURE HERE
+               Simply place your photo file named 'john.png' in the same folder, 
+               or update the src="john.png" to your image file name.
+               ========================================================================== -->
+          <div class="photo-placeholder-frame" id="authorPhotoContainer">
+            <!-- Your Portrait Image -->
+            <img src="john.png" alt="John A. Feranmi - Book Discovery Strategist" class="author-real-img" onerror="this.style.display='none'; document.getElementById('authorPhotoFallback').style.display='flex';">
+            
+            <!-- Fallback UI: Displays automatically if image is missing -->
+            <div class="photo-fallback-ui" id="authorPhotoFallback">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="eyebrow">Meet Your Strategist</span>
+            <h2 class="about-quote">Taking a book that deserves to be found, and making sure it actually is.</h2>
+            <p>
+              Hi, I am John A. Feranmi. Over the last decade, I have worked with authors across every genre imaginable: from cozy mystery to hard sci-fi, from children's chapter books to sweeping epic fantasies, memoir, thrillers, and romantasy.
+            </p>
+            <p>
+              I have watched brilliant books get buried simply because nobody taught their authors the technical mechanics of Amazon discoverability. My work focuses on the unglamorous but foundational components: keyword string architecture, competitive category taxonomy, and listing data that works with the platform, not against it.
+            </p>
+            <p style="margin-bottom: 2rem;">
+              I do not make false promises of overnight bestseller badges. What I promise is clear, tested strategy built specifically for your book and your genre.
+            </p>
+            <a href="about.html" class="text-link">Read My Story &amp; Strategy Promise &rarr;</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE SERVICES OVERVIEW -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="section-header text-center container-narrow">
+          <span class="eyebrow">Strategic Foundation</span>
+          <h2>Core Discoverability Services</h2>
+          <p class="lead">
+            Every book requires an accurate, algorithmically sound baseline. These four core pillars form the technical groundwork for your title's visibility on Amazon.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          
+          <article class="service-card">
+            <div>
+              <span class="service-num">01</span>
+              <h3 class="service-title">Amazon Keyword Research</h3>
+              <p class="service-desc">
+                In-depth research into high-intent search queries real readers type into Amazon. Optimization of your 7 backend keyword fields without wasting precious character limits.
+              </p>
+            </div>
+            <a href="services.html#keywords" class="text-link">Explore Keyword Service &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">02</span>
+              <h3 class="service-title">Amazon Category Optimization</h3>
+              <p class="service-desc">
+                Identification of competitive, high-relevance browse paths where your book can achieve organic ranking momentum and reach targeted readers in your exact niche.
+              </p>
+            </div>
+            <a href="services.html#categories" class="text-link">Explore Category Service &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">03</span>
+              <h3 class="service-title">Book Metadata Optimization</h3>
+              <p class="service-desc">
+                Strategic alignment of subtitles, series tags, contributor roles, and publisher fields to feed Amazon's search algorithm with accurate, conversion-focused data.
+              </p>
+            </div>
+            <a href="services.html#metadata" class="text-link">Explore Metadata Service &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-num">04</span>
+              <h3 class="service-title">Book Discoverability Audits</h3>
+              <p class="service-desc">
+                A thorough technical diagnosis of your current listing to pinpoint visibility leaks, misallocated categories, underperforming keywords, and listing friction.
+              </p>
+            </div>
+            <a href="services.html#audit" class="text-link">Explore Audit Service &rarr;</a>
+          </article>
+
+        </div>
+
+        <div style="text-align: center;">
+          <a href="services.html" class="btn btn-secondary">View All 13 Publishing Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED ADDITIONAL SERVICES -->
+    <section class="section-padding additional-services">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Comprehensive Publishing Support</span>
+          <h2>Selected Additional Services</h2>
+          <p class="lead" style="max-width: 680px;">
+            Beyond foundational metadata, I provide consulting support to elevate reader touchpoints across your entire publishing ecosystem.
+          </p>
+        </div>
+
+        <div class="pills-grid">
+          
+          <div class="service-pill-item">
+            <span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <div>
+              <h4 class="pill-title">Book Description Optimization</h4>
+              <p class="pill-desc">Editorial blurb rewrites formatted with clean HTML for high browse-to-purchase conversion.</p>
+            </div>
+          </div>
+
+          <div class="service-pill-item">
+            <span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <div>
+              <h4 class="pill-title">Amazon A+ Content Creation</h4>
+              <p class="pill-desc">Visually persuasive graphic and editorial modules highlighting reviews, character art, and praise.</p>
+            </div>
+          </div>
+
+          <div class="service-pill-item">
+            <span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <div>
+              <h4 class="pill-title">Author Website Creation</h4>
+              <p class="pill-desc">Clean, fast, mobile-responsive reader hubs designed to capture email subscribers and display your backlist.</p>
+            </div>
+          </div>
+
+          <div class="service-pill-item">
+            <span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <div>
+              <h4 class="pill-title">BookTok Marketing</h4>
+              <p class="pill-desc">Genre-specific hook strategy, aesthetic positioning, and video content direction for TikTok's reading community.</p>
+            </div>
+          </div>
+
+          <div class="service-pill-item">
+            <span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <div>
+              <h4 class="pill-title">Book Mockups &amp; Trailers</h4>
+              <p class="pill-desc">Crisp 3D product renders and atmospheric video trailers tailored for social campaigns and ads.</p>
+            </div>
+          </div>
+
+          <div class="service-pill-item">
+            <span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <div>
+              <h4 class="pill-title">Competitor Research</h4>
+              <p class="pill-desc">Data analysis of leading titles in your niche to identify pricing benchmarks, keyword gaps, and reader expectations.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="text-align: center;">
+          <a href="submit-book.html" class="btn btn-primary">Submit Your Book for a Free Initial Review</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW MY PROCESS WORKS -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="section-header text-center container-narrow">
+          <span class="eyebrow">Clear &amp; Transparent</span>
+          <h2>How My Discovery Process Works</h2>
+          <p class="lead">
+            No confusion or technical jargon. A structured methodology built from over ten years of continuous testing in the publishing space.
+          </p>
+        </div>
+
+        <div class="process-timeline">
+          
+          <div class="process-step">
+            <span class="step-marker">01</span>
+            <h3 class="step-title">Submission &amp; Initial Review</h3>
+            <p class="step-desc">
+              You submit your live Amazon link or upcoming release information through the submission page. I conduct a free initial review of your current keywords, categories, and blurb formatting.
+            </p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-marker">02</span>
+            <h3 class="step-title">Search Intent Analysis</h3>
+            <p class="step-desc">
+              I analyze what readers in your specific subgenre are actively typing into Amazon's search bar, mapping real query volume against your competitors' strengths and vulnerabilities.
+            </p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-marker">03</span>
+            <h3 class="step-title">Technical Optimization</h3>
+            <p class="step-desc">
+              We reconstruct your 7 backend keyword boxes, select optimal browse path categories, and align your listing text to ensure Amazon indexes your book across the right customer searches.
+            </p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-marker">04</span>
+            <h3 class="step-title">Algorithmic Foundation</h3>
+            <p class="step-desc">
+              Your book now possesses the correct technical baseline. Rather than fighting against Amazon's search algorithms, your listing is positioned so organic traffic can actually find it.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS PREVIEW SECTION -->
+    <section class="section-padding results-preview-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Strategy in Action</span>
+          <h2>Client Results Preview</h2>
+          <p class="lead" style="max-width: 680px;">
+            Structured breakdown of how algorithmic optimization turns invisible books into discoverable titles. Designed to accommodate real client project data and Amazon ranking screenshots.
+          </p>
+        </div>
+
+        <div class="case-card-grid">
+          
+          <!-- Case Study Card #1 -->
+          <article class="finch-case-study">
+            <div class="case-details">
+              <div class="case-header-bar">
+                <span class="case-genre-tag">Children's Fiction</span>
+                <span style="font-size: 0.78rem; color: var(--color-text-muted);">Launch Strategy &bull; ARC &bull; Category Architecture</span>
+              </div>
+              <h3 class="case-headline">Structured Launch Orchestration &amp; Category Alignment</h3>
+              
+              <div class="case-pillars-list">
+                <div class="case-pillar-item">
+                  <span class="case-pillar-title">The Challenge:</span>
+                  <p class="case-pillar-desc">
+                    Upcoming launch was completely chaotic, with no strategic category mapping, unclear ARC timeline, and low visibility expectations against established series.
+                  </p>
+                </div>
+                <div class="case-pillar-item">
+                  <span class="case-pillar-title">Strategy &amp; Work Completed:</span>
+                  <p class="case-pillar-desc">
+                    Restructured category browse paths to target high-relevance sub-niches, aligned 7 backend search strings to parental search intent, and synchronized launch timing with targeted ads.
+                  </p>
+                </div>
+                <div class="case-pillar-item">
+                  <span class="case-pillar-title">Results Achieved:</span>
+                  <p class="case-pillar-desc">
+                    Clean launch velocity, organic category traction, and synchronized promotional conversion.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Attached Verified Client Quote -->
+              <blockquote style="border-left: 2px solid var(--color-accent-gold); padding-left: 1rem; font-style: italic; font-size: 0.92rem; color: var(--color-text-main); margin-top: 1rem;">
+                &ldquo;My launch finally had a plan. ARCs, categories, ads, timing. Everything worked together instead of feeling completely chaotic.&rdquo;
+                <footer style="font-weight: 600; font-style: normal; margin-top: 0.35rem; font-size: 0.82rem; color: var(--color-accent-gold);">- Author K.C.</footer>
+              </blockquote>
+            </div>
+
+            <!-- ==========================================================================
+                 PLACEHOLDER 2: ADD CASE STUDY 1 SCREENSHOT / PICTURE HERE
+                 Replace src="case-study-1.png" with your screenshot file name.
+                 ========================================================================== -->
+            <div class="case-proof-frame">
+              <!-- Screenshot Image -->
+              <img src="amazonbestseller.png" alt="Structured Launch Orchestration &amp; Category Alignment Proof" class="screenshot-real-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              
+              <!-- Fallback UI: Displays automatically if image is missing -->
+              <div class="proof-fallback-ui">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study Card #2 -->
+          <article class="finch-case-study">
+            <div class="case-details">
+              <div class="case-header-bar">
+                <span class="case-genre-tag">Science Fiction</span>
+                <span style="font-size: 0.78rem; color: var(--color-text-muted);">Technical Audit &bull; Visibility Recovery</span>
+              </div>
+              <h3 class="case-headline">Discoverability Audit &amp; Invisible Backlist Realignment</h3>
+              
+              <div class="case-pillars-list">
+                <div class="case-pillar-item">
+                  <span class="case-pillar-title">The Challenge:</span>
+                  <p class="case-pillar-desc">
+                    A well-written sci-fi title had become practically invisible post-release, suffering from wasted character space in backend keywords and zero organic category visibility.
+                  </p>
+                </div>
+                <div class="case-pillar-item">
+                  <span class="case-pillar-title">Strategy &amp; Work Completed:</span>
+                  <p class="case-pillar-desc">
+                    Comprehensive discoverability audit pinpointing indexing bottlenecks. Replaced broad, saturated keywords with high-intent trope queries and corrected browse path taxonomy.
+                  </p>
+                </div>
+                <div class="case-pillar-item">
+                  <span class="case-pillar-title">Results Achieved:</span>
+                  <p class="case-pillar-desc">
+                    Recovered indexing across relevant reader queries and established steady organic discoverability without continuous ad spend.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Attached Verified Client Quote -->
+              <blockquote style="border-left: 2px solid var(--color-accent-gold); padding-left: 1rem; font-style: italic; font-size: 0.92rem; color: var(--color-text-main); margin-top: 1rem;">
+                &ldquo;I finally understand why my book was invisible. The audit alone was worth it. Clear, direct, and no fluff.&rdquo;
+                <footer style="font-weight: 600; font-style: normal; margin-top: 0.35rem; font-size: 0.82rem; color: var(--color-accent-gold);">- Author James</footer>
+              </blockquote>
+            </div>
+
+            <!-- ==========================================================================
+                 PLACEHOLDER 3: ADD CASE STUDY 2 SCREENSHOT / PICTURE HERE
+                 Replace src="case-study-2.png" with your screenshot file name.
+                 ========================================================================== -->
+            <div class="case-proof-frame">
+              <!-- Screenshot Image -->
+              <img src="BESTSELLER IN SCIFI.png" alt="Discoverability Audit &amp; Invisible Backlist Realignment Proof" class="screenshot-real-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              
+              <!-- Fallback UI: Displays automatically if image is missing -->
+              <div class="proof-fallback-ui">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div style="text-align: center;">
+          <a href="results.html" class="text-link">Explore the Dedicated Case Studies &amp; Results Page &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="section-header text-center container-narrow">
+          <span class="eyebrow">Client Feedback</span>
+          <h2>What Authors Say</h2>
+          <p class="lead">
+            Direct, unedited feedback from authors who overhauled their Amazon publishing foundation and gained control over their catalog.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          
+          <!-- Testimonial 1: Author K.C. -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              &ldquo;My launch finally had a plan. ARCs, categories, ads, timing. Everything worked together instead of feeling completely chaotic.&rdquo;
+            </p>
+            <div class="author-meta">
+              <div class="author-initials">KC</div>
+              <div>
+                <div class="author-details-name">Author K.C.</div>
+                <div class="author-details-genre">Children's Fiction</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2: Author James -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              &ldquo;I finally understand why my book was invisible. The audit alone was worth it. Clear, direct, and no fluff.&rdquo;
+            </p>
+            <div class="author-meta">
+              <div class="author-initials">AJ</div>
+              <div>
+                <div class="author-details-name">Author James</div>
+                <div class="author-details-genre">Science Fiction</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3: Author S. Marion -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              &ldquo;Working with John completely changed how I think about my book presence on Amazon. Categories, keywords, backend metadata. Things I had no idea existed.&rdquo;
+            </p>
+            <div class="author-meta">
+              <div class="author-initials">SM</div>
+              <div>
+                <div class="author-details-name">Author S. Marion</div>
+                <div class="author-details-genre">Romance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 4: Author A.M. -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              &ldquo;John is the real deal. He restructured my categories, rebuilt my keywords, and set up ads that actually converted. Strategy, not miracles.&rdquo;
+            </p>
+            <div class="author-meta">
+              <div class="author-initials">AM</div>
+              <div>
+                <div class="author-details-name">Author A.M.</div>
+                <div class="author-details-genre">Memoir</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="text-align: center;">
+          <a href="testimonials.html" class="text-link">View All Testimonials &amp; Client Stories &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVERSION CALL-TO-ACTION -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner-wrap">
+          <span class="eyebrow" style="color: #D3B277;">Start With Honest Strategy</span>
+          <h2>Does your book deserve to be found by readers who are already looking for it?</h2>
+          <p>
+            Whether you publish cozy mysteries, military sci-fi, children's books, or deeply personal memoirs, discoverability begins with the technical foundation. Submit your Amazon link today for a free initial metadata and keyword review.
+          </p>
+          <div>
+            <a href="submit-book.html" class="btn btn-white">Submit a Book for Review</a>
+          </div>
+          <p class="cta-guarantee-note">
+            Free initial review &bull; Response within 2 business days &bull; No automated spam &bull; Honest feedback
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Summary Column -->
+        <div class="footer-col-brand">
+          <div class="brand-name">John Book Connect</div>
+          <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent-gold); font-weight: 600;">
+            John A. Feranmi &bull; Book Discovery Strategist
+          </p>
+          <p class="footer-desc">
+            Helping independent, self-published, and traditionally published authors optimize their Amazon metadata, categories, keywords, and discoverability strategy.
+          </p>
+        </div>
+
+        <!-- Quick Links Column -->
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About John</a></li>
+            <li><a href="services.html">Services Catalogue</a></li>
+            <li><a href="results.html">Case Studies &amp; Results</a></li>
+            <li><a href="testimonials.html">Author Testimonials</a></li>
+            <li><a href="submit-book.html">Submit a Book</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services Quick Links -->
+        <div>
+          <h4 class="footer-heading">Core Focus</h4>
+          <ul class="footer-links">
+            <li><a href="services.html#keywords">Keyword Research</a></li>
+            <li><a href="services.html#categories">Category Optimization</a></li>
+            <li><a href="services.html#metadata">Metadata Architecture</a></li>
+            <li><a href="services.html#audit">Discoverability Audits</a></li>
+            <li><a href="services.html#descriptions">Blurb Optimization</a></li>
+            <li><a href="services.html#aplus">A+ Content Design</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Official Socials Column -->
+        <div>
+          <h4 class="footer-heading">Inquiries &amp; Channels</h4>
+          <div class="footer-social-wrap">
+            <p style="color: var(--color-text-muted); font-size: 0.88rem;">
+              Direct Email:
+              <a href="mailto:hello.johnbookdiscovery@gmail.com" style="color: var(--color-text-main); font-weight: 600;">hello.johnbookdiscovery@gmail.com</a>
+            </p>
+            
+            <div style="margin-top: 0.75rem;">
+              <span style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: 0.5rem; font-weight: 600;">Verified Profiles</span>
+              <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <a href="https://www.tiktok.com/@johnbookconnect" target="_blank" rel="noopener noreferrer" class="social-link-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 2.89 3.5 2.77 1.81-.02 3.25-1.5 3.32-3.31.05-3.89.02-7.78.03-11.67-.01-2.02-.01-4.04-.01-6.06z"/></svg>
+                  <span>TikTok: @johnbookconnect</span>
+                </a>
+                <a href="https://x.com/JohnBookConnect" target="_blank" rel="noopener noreferrer" class="social-link-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  <span>X: @JohnBookConnect</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 John A. Feranmi. All rights reserved.
+        </div>
+        <div style="font-size: 0.8rem;">
+          Strategic Amazon Metadata &amp; Discoverability Consulting
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        Disclaimer: John Book Connect is an independent publishing consultancy operated by John A. Feranmi and is not affiliated with, endorsed by, or sponsored by Amazon.com, Inc. or Kindle Direct Publishing (KDP). Amazon, Kindle, and related trademarks belong to their respective holders.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Self-Contained Minimal JavaScript for Accessible Navigation Toggle -->
+  <script>
+    (function() {
+      var mobileBtn = document.getElementById('mobileMenuBtn');
+      var closeBtn = document.getElementById('mobileCloseBtn');
+      var drawer = document.getElementById('mobileDrawer');
+
+      function openDrawer() {
+        drawer.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        mobileBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      if (mobileBtn && drawer) {
+        mobileBtn.addEventListener('click', openDrawer);
+      }
+
+      if (closeBtn && drawer) {
+        closeBtn.addEventListener('click', closeDrawer);
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+          closeDrawer();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
