@@ -52,8 +52,8 @@
       --container-narrow: 840px;
       --container-editorial: 760px;
       --transition-base: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      --radius-sm: 3px;
-      --radius-md: 6px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
       --radius-lg: 12px;
     }
 
@@ -77,6 +77,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
     a {
@@ -118,21 +119,21 @@
     }
 
     h1 {
-      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-size: clamp(2.3rem, 5vw, 4.2rem);
       letter-spacing: -0.02em;
     }
 
     h2 {
-      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
       letter-spacing: -0.015em;
     }
 
     h3 {
-      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
     }
 
     p.lead {
-      font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
       line-height: 1.7;
       color: var(--color-text-muted);
     }
@@ -164,6 +165,7 @@
       text-align: center;
       border: 1px solid transparent;
       gap: 0.5rem;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -200,22 +202,6 @@
       background-color: var(--color-bg-subtle);
       border-color: var(--color-bg-subtle);
       transform: translateY(-2px);
-    }
-
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--color-text-main);
-      border-bottom: 1px solid var(--color-border);
-      padding-bottom: 2px;
-    }
-
-    .text-link:hover {
-      border-color: var(--color-text-main);
-      gap: 0.7rem;
     }
 
     /* Top Announcement Bar */
@@ -387,12 +373,8 @@
       padding: 5.5rem 0;
     }
 
-    .section-padding-sm {
-      padding: 3.5rem 0;
-    }
-
-    .section-padding-lg {
-      padding: 7rem 0;
+    .section-header {
+      margin-bottom: 3.5rem;
     }
 
     /* Page Header Banner */
@@ -410,7 +392,9 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Bio Section & Photo Grid */
+    /* ==========================================================================
+       BIO SECTION & RESPONSIVE PROFILE CARD
+       ========================================================================== */
     .about-main-section {
       background-color: var(--color-bg-surface);
       border-bottom: 1px solid var(--color-border);
@@ -418,40 +402,48 @@
 
     .bio-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 0.95fr 1.15fr;
       gap: 4.5rem;
       align-items: flex-start;
     }
 
-    /* john.png Image Container & Fallback */
+    /* Sticky Profile Card (Desktop) & Fluid Responsive Card (Mobile) */
+    .profile-card-wrapper {
+      position: sticky;
+      top: 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
     .photo-placeholder-frame {
       width: 100%;
       aspect-ratio: 4/5;
-      background-color: #EFECE6;
+      background: linear-gradient(145deg, #F9F7F3 0%, #EDE8DF 100%);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem;
-      text-align: center;
+      border-radius: var(--radius-md);
       position: relative;
       overflow: hidden;
-      position: sticky;
-      top: 6rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .author-real-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
+      transition: transform 0.4s ease;
     }
 
+    .photo-placeholder-frame:hover .author-real-img {
+      transform: scale(1.02);
+    }
+
+    /* Refined Fallback Card When Photo is Not Found */
     .photo-fallback-ui {
       display: flex;
       flex-direction: column;
@@ -460,31 +452,109 @@
       text-align: center;
       width: 100%;
       height: 100%;
+      padding: 2.25rem;
+      background: linear-gradient(145deg, #FAF8F5 0%, #EDE7DC 100%);
+      border: 1px dashed rgba(158, 125, 71, 0.4);
+      border-radius: var(--radius-md);
+      box-sizing: border-box;
       z-index: 1;
     }
 
-    .photo-fallback-ui svg {
-      width: 52px;
-      height: 52px;
+    .photo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
       color: var(--color-accent-gold);
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
       margin-bottom: 1.25rem;
-      stroke-width: 1.2;
+    }
+
+    .photo-fallback-icon {
+      color: var(--color-accent-gold);
+      margin-bottom: 0.85rem;
+    }
+
+    .photo-fallback-icon svg {
+      width: 44px;
+      height: 44px;
+      stroke-width: 1.3;
     }
 
     .photo-placeholder-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--color-text-main);
       margin-bottom: 0.45rem;
+      line-height: 1.2;
     }
 
     .photo-placeholder-hint {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--color-text-muted);
-      max-width: 250px;
-      line-height: 1.45;
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    .photo-placeholder-hint code {
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--color-border);
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      color: var(--color-text-main);
+      font-family: monospace;
+    }
+
+    /* Profile Caption Card (Under Image) */
+    .profile-caption-card {
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .profile-meta-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+      line-height: 1.2;
+    }
+
+    .profile-meta-sub {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent-gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .profile-status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      color: var(--color-text-main);
+      white-space: nowrap;
     }
 
     /* Editorial Narrative Body */
@@ -501,7 +571,7 @@
 
     .editorial-lead {
       font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: clamp(1.4rem, 2.5vw, 1.75rem);
       line-height: 1.35;
       color: var(--color-text-main);
       margin-bottom: 1.85rem;
@@ -518,7 +588,7 @@
 
     .pull-quote p {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
       line-height: 1.4;
       font-style: italic;
       color: var(--color-text-main);
@@ -539,7 +609,7 @@
     /* Section Subheaders */
     .narrative-subheading {
       font-family: var(--font-serif);
-      font-size: 2.1rem;
+      font-size: clamp(1.75rem, 3vw, 2.15rem);
       margin-top: 3.5rem;
       margin-bottom: 1.25rem;
       padding-top: 2rem;
@@ -551,7 +621,7 @@
       background-color: var(--color-bg-body);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-sm);
-      padding: 3rem 2.5rem;
+      padding: 2.75rem 2.25rem;
       margin-top: 2.5rem;
       position: relative;
     }
@@ -600,6 +670,14 @@
       line-height: 1.6;
     }
 
+    /* Action Buttons Wrap */
+    .editorial-actions-wrap {
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
     /* Genre Experience Strip */
     .genre-experience-section {
       background-color: var(--color-bg-body);
@@ -608,7 +686,7 @@
 
     .genre-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 1.25rem;
       margin-top: 2.5rem;
     }
@@ -638,6 +716,7 @@
     .genre-note {
       font-size: 0.8rem;
       color: var(--color-text-muted);
+      line-height: 1.4;
     }
 
     /* High Contrast CTA Banner */
@@ -767,17 +846,24 @@
       line-height: 1.5;
     }
 
-    /* Responsive Breakpoints */
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Mobile & Tablet Optimization)
+       ========================================================================== */
     @media (max-width: 992px) {
       .bio-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
       }
 
-      .photo-placeholder-frame {
+      .profile-card-wrapper {
         position: static;
-        max-width: 480px;
+        max-width: 440px;
         margin: 0 auto;
+        width: 100%;
+      }
+
+      .genre-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .footer-grid {
@@ -787,6 +873,11 @@
     }
 
     @media (max-width: 768px) {
+      .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
       .nav-menu,
       .nav-actions .btn {
         display: none;
@@ -797,11 +888,46 @@
       }
 
       .section-padding {
-        padding: 4rem 0;
+        padding: 3.75rem 0;
+      }
+
+      .page-hero {
+        padding: 3.5rem 0 2.5rem;
+      }
+
+      .profile-card-wrapper {
+        max-width: 100%;
+      }
+
+      .photo-placeholder-frame {
+        max-height: 480px;
+        aspect-ratio: 4/5;
+      }
+
+      .pull-quote {
+        padding: 1.5rem 1.25rem;
+        margin: 2rem 0;
       }
 
       .promise-box {
-        padding: 2rem 1.5rem;
+        padding: 1.75rem 1.25rem;
+      }
+
+      .editorial-actions-wrap {
+        flex-direction: column;
+      }
+
+      .editorial-actions-wrap .btn {
+        width: 100%;
+      }
+
+      .genre-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+      }
+
+      .genre-card {
+        padding: 1.25rem 1rem;
       }
 
       .footer-grid {
@@ -814,6 +940,22 @@
         align-items: flex-start;
       }
     }
+
+    @media (max-width: 480px) {
+      .genre-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-name {
+        font-size: 1.3rem;
+      }
+
+      .profile-caption-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -821,7 +963,7 @@
   <!-- Top Informational Bar -->
   <div class="top-bar">
     <div class="container">
-      <strong>Book Discovery Consulting</strong> &mdash; Helping Indie and Traditional Authors Win on Amazon Across All Genres
+      <strong>Book Discovery Consulting</strong>: Helping Indie and Traditional Authors Win on Amazon Across All Genres
     </div>
   </div>
 
@@ -834,7 +976,7 @@
         <img src="logo.png" alt="John Book Connect Logo" class="site-logo-image" onerror="this.style.display='none'; document.getElementById('headerLogoText').style.display='flex';">
         <div class="brand-logo-text" id="headerLogoText">
           <span class="brand-name">John Book Connect</span>
-          <span class="brand-tagline">John A. Feranmi &bull; Book Discovery Strategist</span>
+          <span class="brand-tagline">John A. Feranmi • Book Discovery Strategist</span>
         </div>
       </a>
 
@@ -896,7 +1038,7 @@
     <section class="page-hero">
       <div class="container">
         <div class="page-hero-inner">
-          <span class="eyebrow">Strategic Perspective &bull; 10+ Years Experience</span>
+          <span class="eyebrow">Strategic Perspective • 10+ Years Experience</span>
           <h1>About John A. Feranmi</h1>
           <p class="lead">
             Helping indie authors get their books in front of readers who are already looking for them, through the unglamorous but high-leverage work of Amazon metadata, categories, and keywords.
@@ -910,13 +1052,33 @@
       <div class="container">
         <div class="bio-grid">
           
-          <!-- PHOTOGRAPH: Points directly to john.png with UI fallback -->
-          <div class="photo-placeholder-frame" id="authorPhotoContainer">
-            <img src="JOHN.png" alt="John A. Feranmi - Book Discovery Strategist" class="author-real-img" onerror="this.style.display='none'; document.getElementById('authorPhotoFallback').style.display='flex';">
-            <div class="photo-fallback-ui" id="authorPhotoFallback">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
+          <!-- MOBILE-RESPONSIVE PROFILE CARD WRAPPER -->
+          <div class="profile-card-wrapper">
+            <div class="photo-placeholder-frame" id="authorPhotoContainer">
+              <!-- Points directly to john.png with inline fallback handler -->
+              <img src="john.png" alt="John A. Feranmi - Book Discovery Strategist" class="author-real-img" onerror="this.style.display='none'; document.getElementById('authorPhotoFallback').style.display='flex';">
+              
+              <!-- Styled Editorial Fallback Card -->
+              <div class="photo-fallback-ui" id="authorPhotoFallback" style="display: none;">
+                <span class="photo-badge">Strategist Portrait</span>
+                <div class="photo-fallback-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="photo-placeholder-label">John A. Feranmi</div>
+                <div class="photo-placeholder-hint">Add <code>john.png</code> (800 × 1000 px) to display portrait</div>
+              </div>
+            </div>
+
+            <!-- Profile Info Metadata Pill -->
+            <div class="profile-caption-card">
+              <div>
+                <div class="profile-meta-title">John A. Feranmi</div>
+                <div class="profile-meta-sub">Book Discovery Strategist</div>
+              </div>
+              <span class="profile-status-pill">10+ Years Experience</span>
             </div>
           </div>
 
@@ -937,11 +1099,11 @@
 
             <div class="pull-quote">
               <p>&ldquo;This is the work I love. Taking a book that deserves to be found, and making sure it actually is.&rdquo;</p>
-              <cite>&mdash; John A. Feranmi</cite>
+              <cite>John A. Feranmi</cite>
             </div>
 
             <!-- MY STORY SECTION -->
-            <h2 class="narrative-subheading">My Story &mdash; Why I Do This Work</h2>
+            <h2 class="narrative-subheading">My Story: Why I Do This Work</h2>
 
             <p>
               I did not set out to become a book marketing strategist. Like a lot of people in this industry, I fell into it, and then I could not leave.
@@ -952,7 +1114,7 @@
             </p>
 
             <p>
-              The results genuinely surprised me. Books that had been sitting quietly for months started moving. Authors who thought they had failed started getting reviews from strangers; actual readers, not just friends and family. And I started to realise something important:
+              The results genuinely surprised me. Books that had been sitting quietly for months started moving. Authors who thought they had failed started getting reviews from strangers: actual readers, not just friends and family. And I started to realize something important:
             </p>
 
             <div class="pull-quote" style="background-color: #FAF8F5; border-color: var(--color-primary);">
@@ -964,7 +1126,7 @@
             </p>
 
             <p>
-              I have watched authors go from feeling invisible to feeling like they finally understand the platform they are publishing on. That is what keeps me here. Not the metadata itself, although I do genuinely love a well-optimised keyword string. It is the moment when an author stops feeling powerless and starts feeling in control of their publishing business.
+              I have watched authors go from feeling invisible to feeling like they finally understand the platform they are publishing on. That is what keeps me here. Not the metadata itself, although I do genuinely love a well-optimized keyword string. It is the moment when an author stops feeling powerless and starts feeling in control of their publishing business.
             </p>
 
             <p>
@@ -972,7 +1134,7 @@
             </p>
 
             <!-- MY DISCOVERY METHOD & PROMISE -->
-            <h2 class="narrative-subheading">My Discovery Method &mdash; My Promise to Every Author</h2>
+            <h2 class="narrative-subheading">My Discovery Method: My Promise to Every Author</h2>
 
             <p>
               I do not promise sales. I do not promise reviews. I do not promise bestseller status.
@@ -992,7 +1154,7 @@
                 <h3>The Foundational Principle</h3>
               </div>
               <p style="color: var(--color-text-muted); font-size: 1.02rem;">
-                If your book's Amazon data is set up correctly, categories, keywords, metadata, all of it, then sales become possible. Reviews become possible. Visibility becomes possible. But none of those things can happen if the foundation is broken.
+                If your book's Amazon data is set up correctly: categories, keywords, metadata, all of it, then sales become possible. Reviews become possible. Visibility becomes possible. But none of those things can happen if the foundation is broken.
               </p>
               
               <ul class="promise-list">
@@ -1015,7 +1177,7 @@
               That is the deal. That is the whole promise. Everything else is honest work done properly.
             </p>
 
-            <div style="margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div class="editorial-actions-wrap">
               <a href="submit-book.html" class="btn btn-primary">Submit a Book for Review</a>
               <a href="services.html" class="btn btn-secondary">Explore My Services Catalogue</a>
             </div>
@@ -1096,7 +1258,7 @@
             <a href="submit-book.html" class="btn btn-white">Submit a Book for Review</a>
           </div>
           <p class="cta-guarantee-note">
-            Free initial review &bull; Response within 2 business days &bull; Strategy, not false promises
+            Free initial review • Response within 2 business days • Strategy, not false promises
           </p>
         </div>
       </div>
@@ -1113,7 +1275,7 @@
         <div class="footer-col-brand">
           <div class="brand-name">John Book Connect</div>
           <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent-gold); font-weight: 600;">
-            John A. Feranmi &bull; Book Discovery Strategist
+            John A. Feranmi • Book Discovery Strategist
           </p>
           <p class="footer-desc">
             Helping independent, self-published, and traditionally published authors optimize their Amazon metadata, categories, keywords, and discoverability strategy.
